@@ -45,10 +45,7 @@ st.markdown("""
 # LOAD TRAINED MODEL
 # -------------------------------
 
-saved_data = joblib.load("models/titanic_model.pkl")
-
-model = saved_data["model"]
-features = saved_data["features"]
+model = joblib.load("models/titanic_model.pkl")
 
 # -------------------------------
 # HEADER
@@ -133,43 +130,31 @@ with st.form("passenger_form"):
 # PREDICTION
 # -------------------------------
 
+
+# -------------------------------
+# PREDICTION
+# -------------------------------
+
 if submitted:
 
     input_data = pd.DataFrame({
         "Pclass": [pclass],
-        "Sex": pd.Categorical(
-            [sex], categories=["female", "male"]
-        ),
+        "Sex": [sex],
         "Age": [age],
         "SibSp": [sibsp],
         "Parch": [parch],
         "Fare": [fare],
-        "Embarked": pd.Categorical(
-            [embarked], categories=["C", "Q", "S"]
-        )
+        "Embarked": [embarked]
     })
 
-    # Encode categorical variables
-    input_data = pd.get_dummies(
-        input_data,
-        columns=["Sex", "Embarked"],
-        drop_first=True,
-        dtype=int
-    )
-
-    # Match the original training features
-    input_data = input_data.reindex(
-        columns=features,
-        fill_value=0
-    )
-
-    # Predict class
+    # Predict survival
     prediction = model.predict(input_data)[0]
 
-    # Calculate probability
+    # Calculate prediction probabilities
     probabilities = model.predict_proba(input_data)[0]
 
     class_index = list(model.classes_).index(1)
+
     survival_probability = probabilities[class_index] * 100
 
     non_survival_probability = 100 - survival_probability
@@ -217,7 +202,6 @@ if submitted:
         "of an actual outcome."
     )
 
-    # Passenger summary
     with st.expander("View Passenger Details"):
 
         st.write(f"Passenger Class: {pclass}")
