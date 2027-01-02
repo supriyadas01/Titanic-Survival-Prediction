@@ -123,8 +123,21 @@ An interactive web application was developed using Streamlit.
 - Passenger information summary.
 
 The application loads the previously trained Logistic Regression model and generates predictions based on user-provided information.
+## 9. Project Screenshots
 
-## 9. Project Structure
+### Application Homepage
+![Home Page](screenshots/home.jpeg)
+
+### Passenger Input Form
+![Input Form](screenshots/input_form.jpeg)
+
+### Survival Prediction
+![Prediction Result](screenshots/prediction.jpeg)
+
+### Model Evaluation
+![Model Evaluation](screenshots/model_evaluation.jpeg)
+
+## 10. Project Structure
 
 ```text
 Titanic-Survival-Prediction/
@@ -146,7 +159,7 @@ Titanic-Survival-Prediction/
 └── .gitignore
 ```
 
-## 10. How to Run the Project
+## 11. How to Run the Project
 
 **Step 1: Clone the repository**
 
@@ -181,7 +194,7 @@ streamlit run app.py
 
 The application will open in your browser.
 
-## 11. Future Improvements
+## 12. Future Improvements
 
 - Compare Logistic Regression with Decision Tree and Random Forest.
 - Perform hyperparameter tuning.
@@ -189,7 +202,7 @@ The application will open in your browser.
 - Add model performance visualizations.
 - Deploy the application using Streamlit Community Cloud.
 
-## 12. Author
+## 13. Author
 
 **Supriya Das**
 
