@@ -135,7 +135,7 @@ The application loads the previously trained Logistic Regression model and gener
 ![Prediction Result](screenshots/prediction.jpeg)
 
 ### Model Evaluation
-![Model Evaluation](screenshots/model_evaluation.jpeg)
+![Model Evaluation](screenshots/train_model.jpeg)
 
 ## 10. Project Structure
 
